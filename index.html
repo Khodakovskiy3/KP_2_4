@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Matrix Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div x-data="chatApp()" class="bg-white p-6 rounded shadow-md w-[28rem]">
+    <!-- ЛОГІН-ФОРМА -->
+    <template x-if="!accessToken">
+      <div>
+        <h2 class="text-xl font-bold mb-4 text-center">Login</h2>
+        <input x-model.trim="username" placeholder="Username"
+               class="border p-2 w-full mb-2 rounded" />
+        <input x-model="password" type="password" placeholder="Password"
+               class="border p-2 w-full mb-2 rounded" />
+        <button @click="login()" class="bg-blue-500 hover:bg-blue-600 text-white p-2 w-full rounded">
+          Login
+        </button>
+        <p x-text="error" class="text-red-500 mt-2 text-center"></p>
+      </div>
+    </template>
+
+    <!-- ПАНЕЛЬ ПІСЛЯ АВТОРИЗАЦІЇ -->
+    <template x-if="accessToken">
+      <div>
+        <h1 class="text-2xl font-semibold mb-4">Ви успішно авторизувались. Ваша панель керування</h1>
+
+        <!-- ОБОВ’ЯЗКОВИЙ БЛОК ЗА ТЗ -->
+        <div class="flex flex-col h-[550px]">
+          <!-- User ID -->
+          <div class="mb-2 p-2 bg-gray-200 rounded text-sm break-words">
+            <span class="font-bold">Your Matrix ID:</span>
+            <span x-text="userId ? userId : 'Loading...'"></span>
+          </div>
+
+          <!-- РОЗШИРЕНА ОБЛАСТЬ (ТЗ: розширити вікно після авторизації та додати резюме) -->
+          <div class="grid grid-cols-1 gap-3 mt-2">
+            <div class="p-3 border rounded bg-gray-50">
+              <h3 class="font-semibold mb-2">Коротке резюме</h3>
+              <ul class="text-sm list-disc pl-5 space-y-1">
+                <li><span class="font-medium">Ім’я:</span> Роман</li>
+                <li><span class="font-medium">Сфера:</span> Веб-дизайн, програмування, навчання</li>
+                <li><span class="font-medium">Технології:</span> HTML, CSS, JavaScript, Electron</li>
+                <li><span class="font-medium">Мета:</span> PWA/Electron прототипи, інтеграції з Matrix</li>
+              </ul>
+            </div>
+
+            <button @click="logout()"
+                    class="bg-gray-300 hover:bg-gray-400 text-black p-2 rounded w-full">
+              Вийти
+            </button>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <script>
+    function chatApp() {
+      return {
+        username: '',
+        password: '',
+        accessToken: '',
+        userId: '',
+        error: '',
+
+        async login() {
+          this.error = '';
+          try {
+            const res = await fetch('https://matrix.org/_matrix/client/r0/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                type: 'm.login.password',
+                user: this.username,
+                password: this.password
+              })
+            });
+            const data = await res.json();
+
+            if (data?.access_token) {
+              this.accessToken = data.access_token;
+              this.userId = data.user_id;
+            } else {
+              // Локалізоване повідомлення, як вимагає робота
+              this.error = 'Невірний логін або пароль';
+            }
+          } catch (e) {
+            this.error = 'Помилка під час авторизації';
+            console.error(e);
+          }
+        },
+
+        logout() {
+          this.accessToken = '';
+          this.username = '';
+          this.password = '';
+          this.userId = '';
+          this.error = '';
+        }
+      };
+    }
+  </script>
+</body>
+</html>

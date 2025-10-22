@@ -1,0 +1,100 @@
+/* Тема/змінні */
+:root{
+  --bg: #eef2f6;         /* світло-сірий фон сторінки як на скріні */
+  --card: #fff;          /* фон картки */
+  --fg: #2f2f2f;         /* текст */
+  --brand: #2986ff;      /* синя лінія під заголовком */
+  --muted: #6b7280;      /* приглушений текст */
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+
+/* Reset */
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.55;
+}
+
+/* Обгортка сторінки */
+.wrap{
+  width: min(960px, 94vw);
+  margin: 28px auto 40px;
+  padding: 8px;
+}
+
+/* Картки-блоки */
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 26px;
+  margin: 16px 0;              /* відступи між блоками як на фото */
+}
+
+/* Заголовки блоків з синьою лінією */
+.card-title{
+  margin: 0 0 14px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  line-height: 1.25;
+  border-bottom: 3px solid var(--brand);
+  padding-bottom: 10px;
+}
+h1.card-title{ font-size: 32px; }
+h2.card-title{ font-size: 22px; }
+
+/* Текст */
+.muted{ color: var(--muted); margin: 6px 0 0; }
+
+/* Списки */
+.list{ margin: 6px 0 0 18px; }
+.list li{ margin: 8px 0; }
+.list li::marker{ color: var(--brand); }
+
+/* Таблиця */
+.table-wrap{ overflow-x:auto; }
+.table{
+  width:100%;
+  border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.table thead th{
+  text-align:left;
+  padding:12px 14px;
+  background: #f3f6fb;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight:700;
+}
+.table tbody td{
+  padding:12px 14px;
+  border-top:1px solid #eef0f3;
+}
+.table tbody tr:nth-child(even){ background:#fafbfe; }
+
+/* Невеликі бейджі для статусів */
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  font-size:12px;
+  border-radius: 999px;
+  background:#fff3cd;
+  border:1px solid #ffe08a;
+}
+.badge--success{
+  background:#dcfce7;
+  border-color:#86efac;
+}
+
+/* Адаптивність */
+@media (max-width: 560px){
+  .card{ padding:18px; }
+  h1.card-title{ font-size:26px; }
+  h2.card-title{ font-size:20px; }
+}
